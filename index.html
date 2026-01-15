@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WellUp - Your AI Nutrition Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            color: #1b3722;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2f8f4f;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #1b3722;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #2f8f4f;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #1b3722;
+            animation: slideDown 0.6s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #385c3e;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #2f8f4f 0%, #50c878 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(47, 143, 79, 0.25);
+        }
+
+        /* Features Section */
+        .features {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 2rem;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: #1b3722;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #2f8f4f;
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .feature-card p {
+            color: #3a5a42;
+            font-size: 0.95rem;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+            padding: 4rem 2rem;
+            margin: 3rem 0;
+        }
+
+        .about .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+        }
+
+        .about p {
+            font-size: 1.05rem;
+            color: #555;
+            margin-bottom: 1rem;
+            max-width: 700px;
+        }
+
+        /* Chatbot Section */
+        .chatbot-section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 2rem;
+        }
+
+        .chatbot-section h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: #1b3722;
+        }
+
+        .chatbot-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            height: 500px;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #2f8f4f 0%, #50c878 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            background: #f9f9f9;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            background: #2f8f4f;
+            color: white;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .message.bot .message-content {
+            background: #eaf6ea;
+            color: #1b3722;
+        }
+
+        .chat-input-area {
+            padding: 1rem;
+            border-top: 1px solid #ddd;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            padding: 0.8rem 1rem;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: #2f8f4f;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #2f8f4f 0%, #50c878 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: transform 0.2s ease;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: #1b3722;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chatbot-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">🥗 WellUp - Nutrition Assistant</div>
+            <ul>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="https://n8ngc.codeblazar.org/webhook/7620d96e-772e-437d-a967-51b6d01de294/chat" target="_blank" rel="noopener">Chat</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Your AI Nutrition Assistant</h1>
+        <p>Discover the power of healthy eating with personalized nutrition guidance. 
+        Learn about balanced diets, meal planning, and nourishing your body—all in one place.</p>
+        <a class="cta-button" href="https://n8ngc.codeblazar.org/webhook/7620d96e-772e-437d-a967-51b6d01de294/chat" target="_blank" rel="noopener">Open Chat</a>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <h2>Why Choose WellUp?</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🥦</div>
+                <h3>Nutrition Tips</h3>
+                <p>Learn about macronutrients, micronutrients, and balanced eating habits tailored to your needs.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🍽️</div>
+                <h3>Meal Planning</h3>
+                <p>Get personalized meal plans and recipes that fit your dietary preferences and lifestyle.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🥗</div>
+                <h3>Food Database</h3>
+                <p>Access comprehensive nutritional information on thousands of healthy foods and ingredients.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">❤️</div>
+                <h3>Health Goals</h3>
+                <p>Set nutrition-focused goals and track your progress toward better health outcomes.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🍎</div>
+                <h3>Dietary Guidance</h3>
+                <p>Expert advice on various diets—Mediterranean, plant-based, keto, and more.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h3>24/7 Support</h3>
+                <p>Chat with your AI nutrition assistant anytime, anywhere—always here to help.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About WellUp</h2>
+            <p>WellUp is your personal nutrition expert, designed to make healthy eating simple and enjoyable. 
+            We believe that proper nutrition is the foundation of good health, and our AI assistant is here to guide 
+            you through every dietary decision with evidence-based information and practical advice.</p>
+            <p>Whether you're looking to lose weight, build muscle, manage a health condition, or simply eat better, 
+            WellUp provides personalized, judgment-free nutritional guidance to help you achieve your health goals.</p>
+        </div>
+    </section>
+
+    <!-- Chatbot Section -->
+    <section id="chat" class="chatbot-section">
+        <h2>Open WellUp Chat</h2>
+        <div class="chatbot-container" style="display:flex; align-items:center; justify-content:center; height:auto; padding:2rem;">
+            <div style="text-align:center;">
+                <p style="margin-bottom:1rem; color:#444;">Open the full WellUp chat in a new tab for the best experience.</p>
+                <a class="cta-button" href="https://n8ngc.codeblazar.org/webhook/7620d96e-772e-437d-a967-51b6d01de294/chat" target="_blank" rel="noopener">Open WellUp Chat</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 WellUp - Your AI Nutrition Assistant</p>
+        <p>Transforming lives through better nutrition, one meal at a time.</p>
+    </footer>
+
+    <script>
+        // Webhook URL for your n8n chatbot
+        const WEBHOOK_URL = "https://n8ngc.codeblazar.org/webhook/7620d96e-772e-437d-a967-51b6d01de294/chat";
+
+        // Local fallback responses in case webhook is unreachable or CORS blocks the request
+        const localResponses = {
+            "protein": "Protein is essential for muscle building and repair! Great sources include chicken, fish, eggs, beans, lentils, tofu, Greek yogurt, and nuts.",
+            "carbs": "Choose complex carbs like whole grains, oats, sweet potatoes, and legumes for sustained energy and nutrients.",
+            "vegetables": "Aim for a variety of vegetables—dark leafy greens, cruciferous veggies, and colorful options. Goal: 5+ servings daily.",
+            "fruits": "Fruits provide vitamins, minerals, and fiber—eat whole fruits rather than juice for maximum benefit.",
+            "water": "Aim for about 8 glasses of water daily (more if active). Hydration supports digestion, energy, and focus.",
+            "meal plan": "Tell me about dietary preferences, allergies, goals (weight loss, muscle gain, general health), and meals per day, and I can help create a plan.",
+            "calories": "Caloric needs depend on age, activity and goals. As a quick baseline, multiply body weight (lbs) by ~15 for maintenance.",
+            "nutrition": "Balanced nutrition: carbs, protein, and healthy fats with plenty of fiber and micronutrients.",
+            "default": "Tell me a bit more about your goals or what you'd like to know about nutrition, and I'll help! 🥗"
+        };
+
+        // Send message to webhook and display response
+        async function sendMessage() {
+            const userInput = document.getElementById('userInput');
+            const message = userInput.value.trim();
+            if (message === '') return;
+
+            // Add user message
+            addMessage(message, 'user');
+            userInput.value = '';
+
+            // Add a typing indicator and keep a reference for replacement
+            const typingEl = addMessage('Typing...', 'bot', true);
+
+            // Disable input while waiting
+            userInput.disabled = true;
+
+            try {
+                const res = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+
+                if (!res.ok) throw new Error('Network response was not ok');
+
+                const data = await res.json();
+
+                // Heuristic to extract text from response
+                let botText = '';
+                if (typeof data === 'string') botText = data;
+                else if (data.reply) botText = data.reply;
+                else if (data.message) botText = data.message;
+                else if (data.response) botText = data.response;
+                else if (data.text) botText = data.text;
+                else {
+                    // For complex objects, try common structures (n8n may return { body: { message: '...' } })
+                    if (data.body && (data.body.message || data.body.reply || data.body.text)) {
+                        botText = data.body.message || data.body.reply || data.body.text;
+                    } else {
+                        botText = JSON.stringify(data);
+                    }
+                }
+
+                replaceTypingMessage(typingEl, botText);
+            } catch (err) {
+                // On error, replace typing with a helpful fallback
+                const fallback = getLocalResponse(message);
+                replaceTypingMessage(typingEl, "Could not reach server (CORS or network issue). Here's some offline help:\n\n" + fallback);
+                console.error('Chat webhook error:', err);
+            } finally {
+                userInput.disabled = false;
+                userInput.focus();
+            }
+        }
+
+        // Create and append a message element. If isTemp is true, tag it so it can be replaced later and return the element.
+        function addMessage(text, sender, isTemp = false) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.textContent = text;
+
+            messageDiv.appendChild(contentDiv);
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            if (isTemp) {
+                messageDiv.dataset.temp = 'true';
+                return messageDiv;
+            }
+
+            return messageDiv;
+        }
+
+        function replaceTypingMessage(el, newText) {
+            if (!el) {
+                addMessage(newText, 'bot');
+                return;
+            }
+            const contentDiv = el.querySelector('.message-content');
+            contentDiv.textContent = newText;
+            delete el.dataset.temp;
+        }
+
+        // Local fallback logic
+        function getLocalResponse(userMessage) {
+            const lower = userMessage.toLowerCase();
+            for (let key in localResponses) {
+                if (lower.includes(key)) return localResponses[key];
+            }
+            return localResponses['default'];
+        }
+
+        // Keep Enter key behavior
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function scrollToChat() {
+            document.getElementById('chat').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
